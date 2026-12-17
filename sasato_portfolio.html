@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#b9e4f2" />
+    <title>sasatoのHP</title>
+    <style>
+      :root {
+        --sky: #b9e4f2;
+        --sky-deep: #77bfd8;
+        --ink: #35434b;
+        --muted: #687780;
+        --cream: #f4e9bd;
+        --paper: #f8fbfc;
+        --white: #fff;
+        --line: #dce9ed;
+        --shadow: 0 12px 34px rgba(53, 67, 75, 0.08);
+        --radius: 24px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+        line-height: 1.8;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1040px, calc(100% - 36px));
+        margin: auto;
+      }
+      header {
+        padding: 18px 0;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.04em;
+      }
+      .navlinks {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+        font-size: 0.88rem;
+      }
+      .navlinks a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 64px 0 58px;
+      }
+      .hero:before,
+      .hero:after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        z-index: -1;
+      }
+      .hero:before {
+        width: 290px;
+        height: 290px;
+        background: var(--sky);
+        right: -35px;
+        top: -45px;
+        opacity: 0.65;
+      }
+      .hero:after {
+        width: 110px;
+        height: 110px;
+        background: var(--cream);
+        right: 210px;
+        bottom: 8px;
+      }
+      .eyebrow {
+        display: inline-block;
+        background: var(--white);
+        border: 1px solid var(--line);
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      h1 {
+        font-size: clamp(2.5rem, 7vw, 4.8rem);
+        line-height: 1.2;
+        letter-spacing: 0.04em;
+        margin: 18px 0 8px;
+      }
+      .reading {
+        color: var(--muted);
+        letter-spacing: 0.14em;
+        font-size: 0.92rem;
+      }
+      .role {
+        font-size: 1.15rem;
+        font-weight: 800;
+        margin: 20px 0 4px;
+      }
+      .school {
+        color: var(--muted);
+        margin: 0;
+      }
+      .hero-note {
+        max-width: 600px;
+        margin: 24px 0 0;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .pill-link {
+        display: inline-block;
+        text-decoration: none;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: white;
+        font-weight: 700;
+        font-size: 0.9rem;
+      }
+      .pill-link.light {
+        background: var(--white);
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      section {
+        padding: 38px 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: end;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .section-head h2 {
+        font-size: 1.65rem;
+        margin: 0;
+      }
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 23px;
+        box-shadow: var(--shadow);
+      }
+      .card h3 {
+        margin: 0 0 8px;
+        font-size: 1.12rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .tech-name {
+        font-size: 1.28rem;
+        font-weight: 900;
+        margin-bottom: 4px;
+      }
+      .tech-kind {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .project {
+        padding: 28px;
+      }
+      .project-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 999px;
+        background: #edf7fa;
+        padding: 5px 11px;
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+      .project h3 {
+        font-size: 1.35rem;
+        margin: 14px 0 8px;
+      }
+      .project-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 16px 0;
+      }
+      .project-meta span {
+        background: #f4f7f8;
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+      }
+      .project-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 20px;
+      }
+      .detail-box {
+        background: #f8fbfc;
+        border-radius: 15px;
+        padding: 15px;
+      }
+      .detail-box strong {
+        display: block;
+        font-size: 0.84rem;
+        margin-bottom: 5px;
+      }
+      .detail-box p {
+        font-size: 0.9rem;
+      }
+      .note {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 14px;
+      }
+      .hobbies {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .hobby {
+        background: var(--cream);
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 800;
+      }
+      .profile-strip {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .profile-strip span {
+        font-size: 0.88rem;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 9px 13px;
+      }
+      .links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .link-card {
+        flex: 1 1 180px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 17px;
+        text-decoration: none;
+        font-weight: 800;
+      }
+      .link-card small {
+        display: block;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      footer {
+        padding: 36px 0 48px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+
+      .hero-layout { display:grid; grid-template-columns:minmax(0,1fr) 210px; align-items:center; gap:36px; }
+      .profile-photo-wrap { width:190px; aspect-ratio:1; justify-self:end; position:relative; border-radius:34% 66% 58% 42% / 45% 38% 62% 55%; padding:9px; background:var(--cream); box-shadow:var(--shadow); transform:rotate(3deg); }
+      .profile-photo { display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; background:var(--sky); transform:rotate(-3deg); }
+      .profile-photo-fallback { display:none; width:100%; height:100%; place-items:center; border-radius:inherit; background:var(--sky); color:var(--ink); font-size:2rem; font-weight:900; transform:rotate(-3deg); }
+      .hobby-tabs { display:flex; gap:9px; flex-wrap:wrap; margin-bottom:16px; }
+      .hobby-tab { appearance:none; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px; padding:9px 16px; font:inherit; font-size:.9rem; font-weight:800; cursor:pointer; transition:.18s ease; }
+      .hobby-tab[aria-selected="true"] { background:var(--sky); border-color:var(--sky-deep); box-shadow:0 4px 12px rgba(53,67,75,.08); }
+  .hobby-panel {
+  background: #f8fbfc;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.hobby-panel h3 {
+  margin: 0 0 14px;
+}
+
+.hobby-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hobby-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.hobby-card h4 {
+  margin: 0 0 9px;
+  font-size: .98rem;
+}
+
+.hobby-card ul {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--muted);
+}
+
+.hobby-card li {
+  margin: 5px 0;
+  line-height: 1.7;
+}
+
+.hobby-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .hobby-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-panel {
+    padding: 15px;
+  }
+}
+
+      @media (max-width: 680px) {
+        .nav {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .navlinks {
+          gap: 12px;
+        }
+        .hero {
+          padding: 48px 0 42px;
+        }
+        .hero-layout { grid-template-columns:1fr; gap:24px; }
+        .profile-photo-wrap { width:142px; justify-self:start; grid-row:1; margin-bottom:2px; }
+
+        .hero:before {
+          width: 190px;
+          height: 190px;
+          right: -75px;
+        }
+        .grid,
+        .project-detail {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head p {
+          margin-top: 3px;
+        }
+        section {
+          padding: 28px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <nav class="nav" aria-label="メインメニュー">
+        <div class="brand">ポートフォリオ</div>
+        <div class="navlinks">
+          <a href="#skills">使用技術</a><a href="#works">開発実績</a
+          ><a href="#about">プロフィール</a><a href="#links">リンク</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <h1>ささと</h1>
+          <div class="reading"></div>
+          <p class="role">バックエンドエンジニア</p>
+          <p class="hero-note">
+            Webアプリケーションのバックエンド開発を中心に学んでいます。学校での制作やインターンシップでの経験を通じて、設計から実装、実際に使われるところまで意識した開発に取り組んでいます。
+          </p>
+          <div class="hero-actions">
+            <a class="pill-link" href="#works">開発実績を見る</a>
+            <a class="pill-link light" href="#links">連絡先・リンク</a>
+          </div>
+          <div class="profile-strip">
+            <span>2027年4月 入社予定</span>
+            <span>バックエンド開発志向</span>
+          </div>
+          </div>
+          <div class="profile-photo-wrap">
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="wrap">
+        <div class="section-head">
+          <h2>使用技術</h2>
+          <p>制作・開発で使用した技術</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="tech-name">Spring Boot</div>
+            <div class="tech-kind">サーバーサイド開発</div>
+            <p>Javaを用いたWebアプリケーションのバックエンド開発、API開発。</p>
+          </article>
+          <article class="card">
+            <div class="tech-name">Thymeleaf</div>
+            <div class="tech-kind">画面表示</div>
+            <p>サーバーサイドでのHTMLテンプレート作成。</p>
+          </article>
+          <article class="card">
+            <div class="tech-name">MySQL</div>
+            <div class="tech-kind">データベース</div>
+            <p>データの設計・保存・検索など。</p>
+          </article>
+          <article class="card">
+            <div class="tech-name">AWS</div>
+            <div class="tech-kind">クラウド環境</div>
+            <p>Webアプリケーションの稼働環境の構築・運用。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="works" class="wrap">
+        <div class="section-head">
+          <h2>開発実績</h2>
+          <p>実際の制作・利用経験</p>
+        </div>
+        <article class="card project">
+          <div class="project-top">
+            <span class="tag">イベントで利用</span
+            ><span class="tag">学校制作</span>
+          </div>
+          <h3>神奈川区イベント向けデジタルスタンプラリーシステム</h3>
+          <p>
+            神奈川区のイベントで、区の出し物の一つとして使用されたスタンプラリーシステムです。参加者がイベント会場を巡りながらスタンプを集められる仕組みを制作しました。
+          </p>
+          <div class="project-meta">
+            <span>Java</span><span>Spring Boot</span><span>MySQL</span
+            ><span>AWS</span>
+          </div>
+          <div class="project-detail">
+            <div class="detail-box">
+              <strong>担当</strong>
+              <p>バックエンド開発</p>
+            </div>
+            <div class="detail-box">
+              <strong>資料(スライド)</strong>
+                      <div class="links">
+          <a
+            class="link-card"
+            href="https://docs.google.com/presentation/d/1oqSz4BTHt0ho7UjS_2tLjkh9Y3LS__FY/edit?usp=sharing&ouid=101525428167300881868&rtpof=true&sd=true"
+            aria-label="https://github.com/sasatomo02"
+            ><small>スライド</small></a
+          >
+            </div>
+          </div>
+          <p class="note">
+          </p>
+        </article>
+
+        <article class="card project" style="margin-top: 16px">
+          <div class="project-top">
+            <span class="tag">長期インターンシップ</span>
+            <span class="tag">2025年7月〜2026年3月</span>
+          </div>
+          <h3>文化イベント運営団体向け 業務基幹システム開発</h3>
+          <p>
+            IT企業での長期インターンシップに参加し、大規模展覧会を運営する団体向けの業務基幹システム開発に携わりました。画面側からサーバーサイドまで、フルスタックでの開発を経験しました。
+          </p>
+          <div class="project-meta">
+            <span>Java</span><span>Spring Boot</span><span>Doma</span
+            ><span>HTML</span><span>Thymeleaf</span><span>JavaScript</span
+            ><span>データベース</span>
+          </div>
+          <div class="project-detail">
+            <div class="detail-box">
+              <strong>担当</strong>
+              <p>フロントエンド・バックエンドを含むフルスタック開発</p>
+            </div>
+            <div class="detail-box">
+              <strong>開発環境・技術</strong>
+              <p>
+                Java、Spring
+                Boot、Doma、HTML、Thymeleaf、JavaScript、データベース
+              </p>
+            </div>
+          </div>
+          </p>
+        </article>
+      </section>
+
+
+      <section id="links" class="wrap">
+        <div class="section-head">
+          <h2>リンク・連絡先</h2>
+          <p>制作物や活動はこちら</p>
+        </div>
+        <div class="links">
+          <a
+            class="link-card"
+            href="https://github.com/sasatomo02"
+            aria-label="https://github.com/sasatomo02"
+            >GitHub<small>https://github.com/sasatomo02</small></a
+          >
+          <a
+            class="link-card"
+            href="https://qiita.com/sasato"
+            aria-label="https://qiita.com/sasato"
+            >Qiita<small>https://qiita.com/sasato</small></a
+          >
+          <a class="link-card" href="mailto:sanetomo0215@gmail.com"
+            >メール<small>sanetomo0215@gmail.com</small></a
+          >
+        </div>
+        <p class="note">
+        
+        </p>
+      </section>
+    </main>
+    <footer>© sasato
+      ｜ポートフォリオ</footer>
+
+    <script>
+      (() => {
+        const tabs = Array.from(document.querySelectorAll(".hobby-tab"));
+        const panels = Array.from(document.querySelectorAll(".hobby-panel"));
+        tabs.forEach((tab) => tab.addEventListener("click", () => {
+          tabs.forEach((item) => {
+            const active = item === tab;
+            item.setAttribute("aria-selected", String(active));
+            item.tabIndex = active ? 0 : -1;
+          });
+          panels.forEach((panel) => {
+            panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+          });
+        }));
+      })();
+    </script>
+  </body>
+</html>
